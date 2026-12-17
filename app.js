@@ -12,7 +12,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 var R = {
   m: {
     name: 'Marriage Prediction Report', reader: 'marriage', img: 'marriage', rule: '#912018',
-    full: 999, offer: 99,
+    full: 999, offer: 99, once: true,
     tileBg: 'linear-gradient(270deg,#fceef1 0%,#fdf4f5 45%,#fff9fa 78%,#fffcfc 100%)',
     hook: 'See what dosha is delaying your marriage',
     push: ['Mansi, Rahu is blocking you from meeting the one 🪐', 'Learn how Rahu in your 7th house delays the right rishta, and the month it lets go. Today ₹99 (₹999).'],
@@ -98,13 +98,34 @@ var R = {
            ['NJ', 'Nidhi J.', 'Vadodara', 'It suggested calling my parents over the weekend instead of rushing the call. I’m glad we did. Things have felt easier since.', 'Family Time Planned']],
     ups: ['m', 'k', 'w'], up: ['4.7', '48,120 reads', '48k'], payMeta: 'Covers The Next 30 Days', why: 'Find the best days for love, talks and time together',
     monthly: true, hist: 'Plan the best days for you two'
+  },
+  /* 2027 Life Report. Pitched only inside the chat, on day 4 and day 5, after the
+     astrologer's message. It is deliberately absent from Today, Explore and History,
+     so it carries no tile hook, no motif and no push. The widget has one button and
+     no price: it opens this page, and buying happens here. Figma 6645:44775. */
+  d: {
+    name: 'Mansi’s 2027 Life Report', rule: '#344054', once: true,
+    full: 999, offer: 99,
+    chat: 'Mansi, 2027 brings a big change for you. Shani moves from your 10th to your 11th house in June, and your dasha changes at the end of July. Your 2027 Life Report shows, month by month, which months are good for work, money and family, and when to take care.',
+    cw: { g: ['#fdf1e6', '#f4f6fc', '#fafafc', '#fffdf8'], f: '255,253,248', sh: '#d8dfef', tc: '#344054', bc: '#475467', rating: '4.8', readers: '3,200 readers',
+      ben: ['Covers all\nof 2027', 'Best months\nof the year', 'Work, money\n& family', '4 more\nanswers'], price: false, cta: 'Unlock My 2027', ctaPri: true },
+    stats: ['4.8', '3,200', 'One-time', 'Payment'],
+    blurb: 'Your 2027 month by month: good months, the dasha change and what to do this year.',
+    chips: ['Best months', 'Dasha change'],
+    learnT: 'Find Answers To', learnS: '',
+    learn: ['How will my 2027 go? Good or mixed?', 'Is 2027 better than 2026?', 'Which months are best, and which need care?', 'How will work, money and family go this year?', 'Which month is right for a loan or a big buy?', 'My year looks good but dasha is mixed. Which one wins?', 'What can I do this year to make it smoother?'],
+    revSum: ['4.8', '· 3,200 readers'],
+    revs: [['MS', 'Mohit S.', 'Bareilly', 'Last year was heavy for me. It showed which months of 2027 are fine and which need care, so I planned around them.', 'Best Months Clear'],
+           ['AS', 'Anjali S.', 'Sangli', 'I run a small shop and money is uneven. It told me which month is right for new stock and a loan.', 'Right Month For Stock']],
+    ups: ['k', 'w', 'r'], up: ['4.8', '3,200 reads', '3.2k'], payMeta: 'One-Time Payment',
+    why: 'See which months of 2027 work for you'
   }
 };
 var IMG = { m: 'marriage', k: 'kundli', w: 'wealth', r: 'rel' };
-var VID = { m: 1, k: 1, w: 1, r: 1 };  /* hero films, all silent and on a loop at their own speed */
+var VID = { m: 1, k: 1, w: 1, r: 1, d: 1 };  /* hero films, all silent and on a loop at their own speed */
 var REWARD = [9, 11, 13, 15, 17, 19, 21];
 var COIN = [26, 28, 30, 30, 33, 38, 46];
-var WALLET0 = { 1: 20, 2: 29, 3: 40 };
+var WALLET0 = { 1: 20, 2: 29, 3: 40, 4: 53 };
 var KOOTA = [['Work', 'Varna', 1, 1], ['Influence', 'Vashya', 2, 2], ['Destiny', 'Tara', 3, 3], ['Intimacy', 'Yoni', 4, 4],
   ['Compatibility', 'Graha Maitri', 5, 5], ['Temperament', 'Gana', 6, 6], ['Love', 'Bhakoot', 7, 7], ['Health', 'Nadi', 0, 8]];
 var LOADER = ['Varna', 'Vashya', 'Tara', 'Yoni', 'Graha Maitri', 'Gana', 'Bhakoot', 'Nadi', 'Manglik Dosha', 'Dasha periods', '7th House', 'Navamsa'];
@@ -362,7 +383,7 @@ BUILD.today = function () {
         '<button type="button" class="ic22" data-act="chat" aria-label="Chat"><img src="' + A('ic_chat.png') + '" alt="">' + (S.replied ? '<span class="nd"></span>' : '') + '</button>' +
       '</div></div></header>' +
     '<div class="scroll" id="tScroll">' +
-      '<div class="t-hero"><h1>Namaste Mansi</h1><p class="date">' + ['Mon, 5 Oct', 'Tue, 6 Oct', 'Wed, 7 Oct'][d - 1] + ' · Margashirsha Krishna Chaturdashi</p>' +
+      '<div class="t-hero"><h1>Namaste Mansi</h1><p class="date">' + ['Mon, 5 Oct', 'Tue, 6 Oct', 'Wed, 7 Oct', 'Thu, 8 Oct'][d - 1] + ' · Margashirsha Krishna Chaturdashi</p>' +
         '<div class="hrow ins-row" id="insRow">' + ins.map(function (c) { return '<div class="ins"><div class="ins-h"><img src="' + A(c[0] + '.png') + '" alt="">' + c[1] + '</div><p>' + c[2] + '</p></div>'; }).join('') + '</div>' +
         '<div class="dots" id="insDots"><i class="on"></i><i></i><i></i></div>' +
         '<div class="aip"><img src="' + A('ic_ai.png') + '" alt="">AI Powered</div></div>' +
@@ -396,7 +417,9 @@ function scrollTodayTo(id, offset) {
 
 /* ======================= Chat ======================= */
 BUILD.chat = function () {
-  var k = S.rep, r = R[k], pitch = S.day !== 2 || ownState(k);
+  /* Day 4 is the 2027 Life Report's only home. It is pitched here whichever report
+     the demo is set to, because in the app it is not tied to what you were reading. */
+  var k = S.day === 4 ? 'd' : S.rep, r = R[k], pitch = S.day !== 2 || ownState(k);
   var h = '<div class="c-head"><div class="c-nav"><button type="button" class="bk" data-act="back" aria-label="Back"><img src="' + A('chat_back.png') + '" alt=""></button>' +
     '<img class="av" src="' + A('chat_av36.png') + '" alt=""><div><b>Astro Hemali</b><span class="on"><i></i>Available</span></div></div></div>' +
     '<div class="scroll" id="cScroll"><div class="thread">' +
@@ -429,7 +452,7 @@ function chatWidget(k) {
     h += '<button type="button" class="lm" data-act="openRep" data-rep="' + k + '">Learn More About This Report<img src="' + A('cw_chev.png') + '" alt=""></button>' +
       '<div class="buy"><div class="price"><span class="off">' + off + '% OFF</span><span class="row"><s>₹' + full + '</s><b>₹' + offer + '</b></span></div>' + btn('pri md', 'Buy Now', 'buy', ' data-rep="' + k + '"') + '</div>';
   } else {
-    h += btn('sec md lmbtn', 'Check Compatibility', 'openRep', ' data-rep="' + k + '"');
+    h += btn((c.ctaPri ? 'pri' : 'sec') + ' md lmbtn', c.cta || 'Check Compatibility', 'openRep', ' data-rep="' + k + '"');
   }
   return h + '</div>';
 }
@@ -445,13 +468,13 @@ BUILD.detail = function (o) {
   var chips = nextWin ? ['20 Dec – 18 Jan', r.chips[1]] : r.chips;
   var learnS = nextWin ? 'For 20 Dec 2026 – 18 Jan 2027' : r.learnS;
   var statusRows = '';
-  if (st === 'writing' && k !== 'm') {
+  if (st === 'writing' && !r.once) {
     statusRows = '<div class="mstat"><button type="button" data-act="mine"><img src="' + A('st_hour.png') + '" alt=""><div><b>' + (k === 'k' ? 'Mansi & Rahul' : '20 Nov – 19 Dec') + '</b><span class="w">' + PREPARING + ' · we’ll notify you</span></div><img class="chev" src="' + A('st_chev.png') + '" alt=""></button></div>';
   }
-  /* Marriage is a one-time report, so once it is bought there is nothing to come
-     back to. The other three are repeatable, and the only way into what you already
-     own is this row, because their buy bar goes on selling the next one. */
-  if (st === 'ready' && k !== 'm') {
+  /* Marriage and the 2027 Life Report are one-time, so once bought there is nothing
+     to come back to. The other three are repeatable, and the only way into what you
+     already own is this row, because their buy bar goes on selling the next one. */
+  if (st === 'ready' && !r.once) {
     statusRows = '<div class="mstat"><button type="button" data-act="mine"><img src="' + A('st_cal.png') + '" alt=""><div><b>Your past ' + (k === 'k' ? 'matches' : 'reports') + '</b><span>2 ' + (k === 'k' ? 'matches' : 'reports') + ' · in My Reports</span></div><img class="chev" src="' + A('st_chev.png') + '" alt=""></button></div>';
   }
   var h = '<div class="dp-nav" id="dpNav"><div class="in"><button type="button" class="bk" data-act="back" aria-label="Back"><img src="' + A('dp_back.png') + '" alt=""></button><span class="t">' + r.name + '</span>' + wchip(true) + '</div></div>' +
@@ -529,7 +552,7 @@ function buyBar(k) {
   var priceBlk = '<div class="bprice"><span class="r"><b>₹' + offer + '</b><s>₹' + full + '</s></span><span>' + off + '% OFF</span></div>';
   if (st === 'writing') return '<div class="buybar"><div class="why"><img src="' + A('why_writing.png') + '" alt="">' + PREPARING + '</div><div class="row">' + priceBlk + btn('dis lg', 'We’ll Notify You', '', ' disabled') + '</div></div>';
   if (st === 'ready') {
-    if (k === 'm') return '<div class="buybar"><div class="why"><img src="' + A('why_owned.png') + '" alt="">Your report is ready. View it anytime.</div><div class="row">' + btn('pri lg', 'View Report', 'readBought', ' data-rep="' + k + '"') + '</div></div>';
+    if (r.once) return '<div class="buybar"><div class="why"><img src="' + A('why_owned.png') + '" alt="">Your report is ready. View it anytime.</div><div class="row">' + btn('pri lg', 'View Report', 'readBought', ' data-rep="' + k + '"') + '</div></div>';
     /* The repeatable reports go on selling the next one once you own this one, a new
        match or next month. What you already paid for is reached from the past
        reports row higher up the page. */
@@ -672,10 +695,10 @@ BUILD.edit = function () {
 var payRep = null;
 function startBuy(k) {
   if (k === 'k' && !S.himDone) { go('kform', {}); return; }
-  /* Marriage is one-time, so owning it ends the sale and the tile just reopens the
-     page. The other three can be bought again, a new match or the next month, so
+  /* The one-time reports end their sale once owned, so the tile just reopens the
+     page. The repeatable ones can be bought again, a new match or the next month, so
      they go straight to pay even when one is already owned. */
-  if (k === 'm' && ownState(k)) { go('detail', { rep: k }); return; }
+  if (R[k].once && ownState(k)) { go('detail', { rep: k }); return; }
   if (ownState(k) === 'writing') { go('detail', { rep: k }); return; }
   payRep = k; openPay();
 }
@@ -864,7 +887,9 @@ BUILD.history = function () {
    The form arrives prefilled, so See Your Compatibility is one tap away and it
    lands on the Kundli Milan detail page. */
 function openRep(k) { if (k === 'k' && !ownState(k)) { go('kform', {}); return; } go('detail', { rep: k }); }
-function openReader(k, mode) { closeSheet(true); go('reader', { rep: k, mode: mode }); }
+/* The 2027 Life Report has no reader page in this demo yet, so say so rather than
+   open an empty frame. Every other report has one. */
+function openReader(k, mode) { if (!R[k].reader) { showToast('The 2027 report pages are not in this demo yet'); return; } closeSheet(true); go('reader', { rep: k, mode: mode }); }
 function chatFlow() { S.replied = false; go('chat', {}); }
 
 var ACT = {
@@ -970,6 +995,9 @@ function startDay(day, rep) {
   paintSwitcher();
   if (day === 1) later(earnSheet, 700);
   if (day === 3) later(function () { if (topName() === 'today' && !ownState(S.rep)) dayPush(); }, 2500);
+  /* Day 4 lives entirely inside the chat, so open it rather than leave the user on
+     Today hunting for a report that is deliberately not there. */
+  if (day === 4) later(function () { go('chat', {}); }, 500);
   try { localStorage.setItem('acr-demo', JSON.stringify({ day: day, rep: keepRep })); } catch (e) {}
 }
 
