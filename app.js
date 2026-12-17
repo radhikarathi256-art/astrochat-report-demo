@@ -104,21 +104,22 @@ var R = {
      so it carries no tile hook, no motif and no push. The widget has one button and
      no price: it opens this page, and buying happens here. Figma 6645:44775. */
   d: {
-    name: 'Mansi’s 2027 Life Report', rule: '#344054', once: true,
+    name: 'Mansi’s 2027 Life Report', reader: 'life', rule: '#344054', once: true,
+    hook: 'Learn what’s blocking your dreams in 2027',
     full: 999, offer: 99,
     chat: 'Mansi, 2027 brings a big change for you. Shani moves from your 10th to your 11th house in June, and your dasha changes at the end of July. Your 2027 Life Report shows, month by month, which months are good for work, money and family, and when to take care.',
     cw: { g: ['#fdf1e6', '#f4f6fc', '#fafafc', '#fffdf8'], f: '255,253,248', sh: '#d8dfef', tc: '#344054', bc: '#475467', rating: '4.8', readers: '3,200 readers',
       ben: ['Covers all\nof 2027', 'Best months\nof the year', 'Work, money\n& family', '4 more\nanswers'], price: false, cta: 'Unlock My 2027', ctaPri: true },
     stats: ['4.8', '3,200', 'One-time', 'Payment'],
-    blurb: 'Your 2027 month by month: good months, the dasha change and what to do this year.',
-    chips: ['Best months', 'Dasha change'],
+    blurb: 'Find out what’s blocking your dreams in 2027, and which months can make them come true.',
+    chips: ['Your lucky months', 'What’s holding you back'],
     learnT: 'Find Answers To', learnS: '',
     learn: ['How will my 2027 go? Good or mixed?', 'Is 2027 better than 2026?', 'Which months are best, and which need care?', 'How will work, money and family go this year?', 'Which month is right for a loan or a big buy?', 'My year looks good but dasha is mixed. Which one wins?', 'What can I do this year to make it smoother?'],
     revSum: ['4.8', '· 3,200 readers'],
     revs: [['MS', 'Mohit S.', 'Bareilly', 'Last year was heavy for me. It showed which months of 2027 are fine and which need care, so I planned around them.', 'Best Months Clear'],
            ['AS', 'Anjali S.', 'Sangli', 'I run a small shop and money is uneven. It told me which month is right for new stock and a loan.', 'Right Month For Stock']],
     ups: ['k', 'w', 'r'], up: ['4.8', '3,200 reads', '3.2k'], payMeta: 'One-Time Payment',
-    why: 'See which months of 2027 work for you'
+    why: 'Learn what’s blocking your dreams in 2027'
   }
 };
 var IMG = { m: 'marriage', k: 'kundli', w: 'wealth', r: 'rel' };
@@ -887,9 +888,7 @@ BUILD.history = function () {
    The form arrives prefilled, so See Your Compatibility is one tap away and it
    lands on the Kundli Milan detail page. */
 function openRep(k) { if (k === 'k' && !ownState(k)) { go('kform', {}); return; } go('detail', { rep: k }); }
-/* The 2027 Life Report has no reader page in this demo yet, so say so rather than
-   open an empty frame. Every other report has one. */
-function openReader(k, mode) { if (!R[k].reader) { showToast('The 2027 report pages are not in this demo yet'); return; } closeSheet(true); go('reader', { rep: k, mode: mode }); }
+function openReader(k, mode) { closeSheet(true); go('reader', { rep: k, mode: mode }); }
 function chatFlow() { S.replied = false; go('chat', {}); }
 
 var ACT = {
