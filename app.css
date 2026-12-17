@@ -356,8 +356,8 @@ img{display:block}
 .dp-book .cov .b{transform:rotateY(180deg);background-size:183px 122.8px;background-position:-11.5px -4px}
 /* Figma lifts the pill off the page with a 0 4px 12px #4A1808 at 22% shadow.
    The exported PNG is cropped to the pill, so the shadow has to come from CSS. */
-.dp-book .pill{position:absolute;left:29px;top:110px;width:153px;height:30px;border-radius:15px;box-shadow:0 4px 12px rgba(74,24,8,.22);opacity:0;animation:fadeIn .4s ease 2.7s forwards;z-index:5}
-.dp-book .pill img{width:153px;height:30px}
+.dp-book .pill{position:absolute;left:11px;top:107px;width:189px;height:36px;border-radius:18px;box-shadow:0 4px 12px rgba(74,24,8,.22);opacity:0;animation:fadeIn .4s ease 2.7s forwards;z-index:5}
+.dp-book .pill img{width:189px;height:36px}
 .dp-book.done .bk-move,.dp-book.done .bk-move::after,.dp-book.done .spread,.dp-book.done .cov,.dp-book.done .pill,.dp-book.done::after{animation-delay:0s;animation-duration:.01s}
 @keyframes bkRise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes bkCenter{0%{translate:-46px 0}78%,100%{translate:0 0}}
