@@ -116,8 +116,10 @@ var R = {
     learnT: 'Find Answers To', learnS: '',
     learn: ['How will my 2027 go? Good or mixed?', 'Is 2027 better than 2026?', 'Which months are best, and which need care?', 'How will work, money and family go this year?', 'Which month is right for a loan or a big buy?', 'My year looks good but dasha is mixed. Which one wins?', 'What can I do this year to make it smoother?'],
     revSum: ['4.8', '· 3,200 readers'],
-    revs: [['MS', 'Mohit S.', 'Bareilly', 'Last year was heavy for me. It showed which months of 2027 are fine and which need care, so I planned around them.', 'Best Months Clear'],
-           ['AS', 'Anjali S.', 'Sangli', 'I run a small shop and money is uneven. It told me which month is right for new stock and a loan.', 'Right Month For Stock']],
+    revs: [['PR', 'Pooja R.', 'Lucknow', '2026 was a tough year for me. I just wanted to know how 2027 will go. It showed my good months and the ones to be careful in.', 'Fresh Start In 2027'],
+           ['IK', 'Imran K.', 'Nagpur', 'I run a small garments shop and sales go up and down. It told me which months to stock up and when to hold back.', 'Small Shop, Better Planning'],
+           ['KM', 'Kavita M.', 'Jaipur', 'Everyone said my year looks good, but my dasha is mixed. It explained which one matters more and what to do each month.', 'Dasha Made Simple'],
+           ['AP', 'Arjun P.', 'Pune', 'I have been waiting to switch jobs for a year. It gave me the months to apply and the months to stay put.', 'Job Switch Timing']],
     ups: ['k', 'w', 'r'], up: ['4.8', '3,200 reads', '3.2k'], payMeta: 'One-Time Payment',
     why: 'Discover Doshas Blocking Your 2027.'
   }
