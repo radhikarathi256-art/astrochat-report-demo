@@ -105,7 +105,7 @@ var R = {
      no price: it opens this page, and buying happens here. Figma 6645:44775. */
   d: {
     name: 'Mansi’s 2027 Life Report', reader: 'life', rule: '#344054', once: true,
-    hook: 'Learn what’s blocking your dreams in 2027',
+    hook: 'Discover Doshas Blocking Your 2027.',
     full: 999, offer: 99,
     chat: 'Mansi, 2027 brings a big change for you. Shani moves from your 10th to your 11th house in June, and your dasha changes at the end of July. Your 2027 Life Report shows, month by month, which months are good for work, money and family, and when to take care.',
     cw: { g: ['#fdf1e6', '#f4f6fc', '#fafafc', '#fffdf8'], f: '255,253,248', sh: '#d8dfef', tc: '#344054', bc: '#475467', rating: '4.8', readers: '3,200 readers',
@@ -119,7 +119,7 @@ var R = {
     revs: [['MS', 'Mohit S.', 'Bareilly', 'Last year was heavy for me. It showed which months of 2027 are fine and which need care, so I planned around them.', 'Best Months Clear'],
            ['AS', 'Anjali S.', 'Sangli', 'I run a small shop and money is uneven. It told me which month is right for new stock and a loan.', 'Right Month For Stock']],
     ups: ['k', 'w', 'r'], up: ['4.8', '3,200 reads', '3.2k'], payMeta: 'One-Time Payment',
-    why: 'Learn what’s blocking your dreams in 2027'
+    why: 'Discover Doshas Blocking Your 2027.'
   }
 };
 var IMG = { m: 'marriage', k: 'kundli', w: 'wealth', r: 'rel' };
