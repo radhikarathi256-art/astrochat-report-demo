@@ -497,7 +497,7 @@ BUILD.detail = function (o) {
       /* Kundli's blurb and chips already live inside the match card, so this whole
          row would repeat them. There the sample button follows the question list
          instead, because the questions are what make you want to see a sample. */
-      (k === 'k' ? '' : '<div class="dp-blk"><p>' + r.blurb + '</p><div class="chips">' + chips.map(function (c, i) { return '<span class="chip"><img src="' + A('chip_' + k + i + '.png') + '" alt="">' + c + '</span>'; }).join('') + '</div>' +
+      (k === 'k' ? '' : '<div class="dp-blk"><p>' + r.blurb + '</p><div class="chips' + (k === 'd' ? ' stack' : '') + '">' + chips.map(function (c, i) { return '<span class="chip"><img src="' + A('chip_' + k + i + '.png') + '" alt="">' + c + '</span>'; }).join('') + '</div>' +
         btn('sec md', 'View Sample Report', 'sample', ' data-rep="' + k + '"') + '</div>') +
       '<div class="dp-learn"><h2>' + r.learnT + '</h2>' + (learnS ? '<small>' + learnS + '</small>' : '') + '<ul>' + r.learn.map(function (l, i) { return '<li><img src="' + A('learn_' + k + i + '.png') + '" alt="">' + l + '</li>'; }).join('') + '</ul></div>' +
       (k === 'k' ? '<div class="dp-blk after-learn">' + btn('sec md', 'View Sample Report', 'sample', ' data-rep="k"') + '</div>' : '') +
