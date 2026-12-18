@@ -109,7 +109,7 @@ var R = {
     full: 999, offer: 99,
     chat: 'Mansi, 2027 brings a big change for you. Shani moves from your 10th to your 11th house in June, and your dasha changes at the end of July. Your 2027 Life Report shows, month by month, which months are good for work, money and family, and when to take care.',
     cw: { g: ['#fdf1e6', '#f4f6fc', '#fafafc', '#fffdf8'], f: '255,253,248', sh: '#d8dfef', tc: '#344054', bc: '#475467', rating: '4.8', readers: '3,200 readers',
-      ben: ['Covers all\nof 2027', 'Best months\nof the year', 'Work, money\n& family', '4 more\nanswers'], price: false, cta: 'Unlock My 2027', ctaPri: true },
+      ben: ['Covers all\nof 2027', 'Best months\nof the year', 'Work, money\n& family', '90% off\n(for today)'], price: false, cta: 'Unlock My 2027', ctaPri: true },
     stats: ['4.8', '3,200', 'One-time', 'Payment'],
     blurb: 'Find out what’s blocking your dreams in 2027, and which months can make them come true.',
     chips: ['Your lucky months', 'What’s holding you back'],
