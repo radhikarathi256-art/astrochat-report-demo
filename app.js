@@ -443,7 +443,9 @@ function chatWidget(k) {
   var h = '<div class="cw" style="' + style + '"><div class="cbg" style="background:' + bg + '"><img src="' + A('cw_motif_' + k + '.webp') + '" alt=""></div>' +
     '<span class="cbook">' + book(k, 87, true, 0.7) + '</span>' +
     '<h4>' + r.name + '</h4><div class="badge" style="color:' + tc + '"><span class="r"><span>' + c.rating + '</span><img src="' + A('cwstar_' + k + '.png') + '" alt=""></span><i style="background:' + tc + '"></i><span>' + c.readers + '</span></div>';
-  if (st) {
+  /* The 2027 widget never changes state. It keeps the same Unlock My 2027 button and
+     sends you to the detail page, which carries the writing and bought states (DY.2, DY.3). */
+  if (st && k !== 'd') {
     h += st === 'writing'
       ? '<div class="state"><img class="pdot" src="' + A('tile_dot.png') + '" alt="">' + PREPARING + '</div>' + btn('dis lg', 'Read Report', '', ' style="margin-top:12px" disabled')
       : '<div class="state" style="color:var(--ok)">✓ Bought · Ready to read</div>' + btn('pri lg', 'Read Report', 'readBought', ' data-rep="' + k + '" style="margin-top:12px"');
