@@ -112,7 +112,7 @@ var R = {
       ben: ['Covers all\nof 2027', 'Best months\nof the year', 'Work, money\n& family', '90% off\n(for today)'], price: false, cta: 'Unlock My 2027', ctaPri: true },
     stats: ['4.8', '3,200', 'One-time', 'Payment'],
     blurb: 'Find out what’s blocking your dreams in 2027, and which months can make them come true.',
-    chips: ['Your lucky months', 'What’s holding you back'],
+    chips: ['Lucky Months', 'What’s Blocking You'],
     learnT: 'Find Answers To', learnS: '',
     learn: ['How will my 2027 go? Good or mixed?', 'Is 2027 better than 2026?', 'Which months are best, and which need care?', 'How will work, money and family go this year?', 'Which month is right for a loan or a big buy?', 'My year looks good but dasha is mixed. Which one wins?', 'What can I do this year to make it smoother?'],
     revSum: ['4.8', '· 3,200 readers'],
@@ -497,7 +497,7 @@ BUILD.detail = function (o) {
       /* Kundli's blurb and chips already live inside the match card, so this whole
          row would repeat them. There the sample button follows the question list
          instead, because the questions are what make you want to see a sample. */
-      (k === 'k' ? '' : '<div class="dp-blk"><p>' + r.blurb + '</p><div class="chips' + (k === 'd' ? ' stack' : '') + '">' + chips.map(function (c, i) { return '<span class="chip"><img src="' + A('chip_' + k + i + '.png') + '" alt="">' + c + '</span>'; }).join('') + '</div>' +
+      (k === 'k' ? '' : '<div class="dp-blk"><p>' + r.blurb + '</p><div class="chips">' + chips.map(function (c, i) { return '<span class="chip"><img src="' + A('chip_' + k + i + '.png') + '" alt="">' + c + '</span>'; }).join('') + '</div>' +
         btn('sec md', 'View Sample Report', 'sample', ' data-rep="' + k + '"') + '</div>') +
       '<div class="dp-learn"><h2>' + r.learnT + '</h2>' + (learnS ? '<small>' + learnS + '</small>' : '') + '<ul>' + r.learn.map(function (l, i) { return '<li><img src="' + A('learn_' + k + i + '.png') + '" alt="">' + l + '</li>'; }).join('') + '</ul></div>' +
       (k === 'k' ? '<div class="dp-blk after-learn">' + btn('sec md', 'View Sample Report', 'sample', ' data-rep="k"') + '</div>' : '') +
