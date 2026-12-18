@@ -400,7 +400,7 @@ img{display:block}
 .dp-blk.after-learn{padding-top:0}
 .chips{display:flex;gap:6px;justify-content:center}
 /* 2027's two chips are long enough to wrap, so they get a row each */
-.chips.stack{flex-direction:column;align-items:stretch;gap:8px}
+.chips.stack{flex-direction:column;align-items:center;gap:8px}
 .chip{display:flex;align-items:center;gap:5px;padding:5px 10px;background:var(--paper);border:1px solid var(--g200);border-radius:999px;font:500 12px/18px var(--sans);color:var(--warm)}
 .chip img{width:12px;height:12px}
 .dp-learn{padding:24px 16px;display:flex;flex-direction:column;gap:16px}
